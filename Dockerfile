@@ -6,9 +6,7 @@
 # (jdk build -> jre run). The GraalVM native binary is produced by the pom's
 # `native` profile (`./mvnw -Pnative native:compile`); this JRE-jar image is the
 # default the CI builds, matching the rest of the fleet.
-# The build stage runs on the builder's own processor: what it makes (a jar or static
-# files) is the same for every architecture. Only the final stage is per platform.
-FROM --platform=$BUILDPLATFORM eclipse-temurin:25-jdk AS build
+FROM eclipse-temurin:25-jdk AS build
 WORKDIR /work
 
 # GitLab registry coordinates the settings.xml interpolates ($CI_API_V4_URL is the
