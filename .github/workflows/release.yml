@@ -223,6 +223,12 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
+      # The final stage runs commands, so the arm64 half needs an emulator on this x86 runner.
+      - name: Set up QEMU (arm64)
+        uses: docker/setup-qemu-action@v3
+        with:
+          platforms: arm64
+
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
 
@@ -306,6 +312,7 @@ jobs:
         with:
           context: .
           file: Dockerfile
+          platforms: linux/amd64,linux/arm64
           push: true
           pull: true
           tags: ${{ needs.version.outputs.sync_tags }}
@@ -839,6 +846,7 @@ jobs:
         with:
           context: nginx
           file: nginx/Dockerfile
+          platforms: linux/amd64,linux/arm64
           push: true
           pull: true
           tags: ${{ needs.version.outputs.nginx_tags }}
